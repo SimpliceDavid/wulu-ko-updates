@@ -1,17 +1,17 @@
 {
   "app": "WULU KO",
-  "version": "2.7.1",
-  "notes": "Téléphone : la touche retour revient à l'écran précédent et propose de quitter depuis l'accueil ; bouton « Quitter l'application » dans le menu Plus (application Android 1.4.2).",
+  "version": "2.7.2",
+  "notes": "Météo plus compacte (cadre bleu transparent, sans animation). Téléphone : connexion automatique à la boutique par Internet (APK 1.4.3).",
   "packages": {
     "windows": {
-      "url": "wulu-ko-update-2.7.1-windows.wkupd",
-      "size": 32588735,
-      "sha256": "afbcff2c662fadd899eb99a592d4e9cac900231493ba2528513fa0d02824dac1"
+      "url": "wulu-ko-update-2.7.2-windows.wkupd",
+      "size": 32587495,
+      "sha256": "296bb82d6acce288df36afb0892fa7a7d76a907dc6f9ee846b9ef182b71c4686"
     },
     "linux": {
-      "url": "wulu-ko-update-2.7.1-linux.wkupd",
-      "size": 99034523,
-      "sha256": "45b5d946f505e1582898a0c264dbdc7ae1b63a9c149882ab6c71832635e30565"
+      "url": "wulu-ko-update-2.7.2-linux.wkupd",
+      "size": 99033283,
+      "sha256": "3a2a5a2a36323acbba8f8fd77bbe9ee6836234f8fdc1385671c68675b6b5a69b"
     }
   }
 }
