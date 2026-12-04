@@ -80,7 +80,9 @@ systemctl enable wulu-relais >/dev/null
 systemctl restart wulu-relais
 sleep 2
 systemctl is-active --quiet wulu-relais || { journalctl -u wulu-relais -n 20 --no-pager; erreur "le service wulu-relais ne démarre pas."; }
-curl -fsS "http://127.0.0.1:$PORT_INTERNE/_wulu/etat" >/dev/null || erreur "le relais ne répond pas sur le port $PORT_INTERNE."
+# Adresse d'écoute : 127.0.0.1, sauf réglage local (nginx en conteneur : réseau Docker, voir README)
+HOTE="$(systemctl show wulu-relais -p Environment | grep -o 'WULU_RELAIS_HOTE=[^ ]*' | cut -d= -f2)"
+curl -fsS "http://${HOTE:-127.0.0.1}:$PORT_INTERNE/_wulu/etat" >/dev/null || erreur "le relais ne répond pas sur le port $PORT_INTERNE."
 
 etape "HTTPS (certificat Let's Encrypt)"
 # Ports 80/443 déjà pris par un autre serveur web (Apache, Nginx, Plesk...) ?

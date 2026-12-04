@@ -14,6 +14,7 @@ transmet en clair à 127.0.0.1:8765.
 import asyncio
 import base64
 import html
+import ipaddress
 import itertools
 import json
 import logging
@@ -24,10 +25,17 @@ from datetime import datetime, timezone
 
 from aiohttp import WSMsgType, web
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 logger = logging.getLogger("wulu_relais")
 
 HOST = os.getenv("WULU_RELAIS_HOTE", "127.0.0.1")
+# Serveurs web autorisés à transmettre l'adresse du téléphone (X-Forwarded-For) : la machine
+# elle-même (Caddy) et, au besoin, un réseau Docker (nginx en conteneur : « 172.18.0.0/16 »).
+PROXYS = [
+    ipaddress.ip_network(n.strip(), strict=False)
+    for n in ("127.0.0.0/8,::1," + os.getenv("WULU_RELAIS_PROXYS", "")).split(",")
+    if n.strip()
+]
 PORT = int(os.getenv("WULU_RELAIS_PORT", "8765"))
 MAX_BODY = 30 * 1024 * 1024          # requêtes et réponses (exports, sauvegardes) : 30 Mo au plus
 REQUEST_TIMEOUT = 90                  # secondes pour que le PC réponde
@@ -66,9 +74,13 @@ class Relay:
     # ---------- Adresse du client ----------
     @staticmethod
     def client_ip(request: web.Request) -> str:
-        """Adresse du téléphone. Derrière Caddy (même machine), on prend celle qu'il transmet."""
+        """Adresse du téléphone : celle transmise par le serveur web de confiance (Caddy, nginx)."""
         peer = request.remote or ""
-        if peer in ("127.0.0.1", "::1"):
+        try:
+            trusted = any(ipaddress.ip_address(peer) in net for net in PROXYS)
+        except ValueError:
+            trusted = False
+        if trusted:
             forwarded = request.headers.get("X-Forwarded-For", "")
             if forwarded:
                 return forwarded.split(",")[0].strip() or peer
