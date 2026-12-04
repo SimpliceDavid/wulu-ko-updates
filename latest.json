@@ -1,17 +1,17 @@
 {
   "app": "WULU KO",
-  "version": "2.7.0",
-  "notes": "Accès à distance : le téléphone joint le PC par Internet via votre relais (Réglages › Accès à distance). Nouveau module Personnel (RH). Application Android 1.4.1 : bascule automatique Wi-Fi ↔ Internet.",
+  "version": "2.7.1",
+  "notes": "Téléphone : la touche retour revient à l'écran précédent et propose de quitter depuis l'accueil ; bouton « Quitter l'application » dans le menu Plus (application Android 1.4.2).",
   "packages": {
     "windows": {
-      "url": "wulu-ko-update-2.7.0-windows.wkupd",
-      "size": 32588277,
-      "sha256": "d93797a1a1303cb5aaec9f984e964fc5541d240044d2add57138404b008af32d"
+      "url": "wulu-ko-update-2.7.1-windows.wkupd",
+      "size": 32588735,
+      "sha256": "afbcff2c662fadd899eb99a592d4e9cac900231493ba2528513fa0d02824dac1"
     },
     "linux": {
-      "url": "wulu-ko-update-2.7.0-linux.wkupd",
-      "size": 99034720,
-      "sha256": "e4da64a5612c6a4e6e3811bce9f686eff1058ef21a927c2038332f7e63a404c7"
+      "url": "wulu-ko-update-2.7.1-linux.wkupd",
+      "size": 99034523,
+      "sha256": "45b5d946f505e1582898a0c264dbdc7ae1b63a9c149882ab6c71832635e30565"
     }
   }
 }
