@@ -6,12 +6,12 @@
     "windows": {
       "url": "wulu-ko-update-2.7.0-windows.wkupd",
       "size": 32588277,
-      "sha256": "5bbe643b5b402b9bdc0213db1c2efe719bf9bf9dda3fc6c79ceef2c49ed652a3"
+      "sha256": "d93797a1a1303cb5aaec9f984e964fc5541d240044d2add57138404b008af32d"
     },
     "linux": {
       "url": "wulu-ko-update-2.7.0-linux.wkupd",
-      "size": 54560539,
-      "sha256": "56c142b6bfb363cf1895d8f067ba0007fca10feacd9e9238df41946208b986ec"
+      "size": 99034720,
+      "sha256": "e4da64a5612c6a4e6e3811bce9f686eff1058ef21a927c2038332f7e63a404c7"
     }
   }
 }
