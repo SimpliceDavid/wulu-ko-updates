@@ -1,17 +1,17 @@
 {
   "app": "WULU KO",
-  "version": "2.7.2",
-  "notes": "Météo plus compacte (cadre bleu transparent, sans animation). Téléphone : connexion automatique à la boutique par Internet (APK 1.4.3).",
+  "version": "2.8.2",
+  "notes": "PC seul serveur. Téléphone lié au PC par QR code, sur tout réseau (box Wi-Fi ou câble, partage de connexion 4G/5G, point d'accès du PC) ; il retrouve le PC tout seul. Sauvegardes locales automatiques chaque jour.",
   "packages": {
     "windows": {
-      "url": "wulu-ko-update-2.7.2-windows.wkupd",
-      "size": 32587495,
-      "sha256": "296bb82d6acce288df36afb0892fa7a7d76a907dc6f9ee846b9ef182b71c4686"
+      "url": "wulu-ko-update-2.8.2-windows.wkupd",
+      "size": 27804922,
+      "sha256": "59f8f8f5864ef5bc934f521bfc583d055bee629606f99a9f7fde147566087ab3"
     },
     "linux": {
-      "url": "wulu-ko-update-2.7.2-linux.wkupd",
-      "size": 99033283,
-      "sha256": "3a2a5a2a36323acbba8f8fd77bbe9ee6836234f8fdc1385671c68675b6b5a69b"
+      "url": "wulu-ko-update-2.8.2-linux.wkupd",
+      "size": 50645755,
+      "sha256": "eb43ccb1c5b2211ce703479ded8b50d6355e8f10714b70129cfc62aa5f701aba"
     }
   }
 }
